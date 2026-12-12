@@ -1,17 +1,20 @@
 import type { MetadataRoute } from "next";
-import { getBills } from "@/features/bills/server/loaders/get-bills";
-import { buildSitemapEntries } from "@/features/bills/shared/utils/bill-sitemap";
-import { env } from "@/lib/env";
+import { getAllBillIds } from "@/data/loader";
 
-// ビルド時に固定せず、リクエストごとに組み立てる（議案の公開を反映するため。
-// 議案の取得はキャッシュされる）
-export const dynamic = "force-dynamic";
+const base =
+  process.env.NEXT_PUBLIC_WEB_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [normal, hard] = await Promise.all([
-    getBills("normal"),
-    getBills("hard"),
-  ]);
-
-  return buildSitemapEntries(env.webUrl, { normal, hard }, new Date());
+  const billIds = await getAllBillIds();
+  return [
+    { url: `${base}/` },
+    { url: `${base}/about` },
+    { url: `${base}/terms` },
+    { url: `${base}/privacy` },
+    { url: `${base}/developers` },
+    ...billIds.map((id) => ({ url: `${base}/bills/${id}` })),
+  ];
 }

@@ -1,9 +1,6 @@
-## Getting Started
+# web（みらい議会＠伊勢原市）
 
-First, run the development server:
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next.js アプリ本体。詳細はリポジトリ直下の README.md を参照。
+Vercel の Root Directory はこの `web` ディレクトリ。
+環境変数は `DATABASE_URL`（Neon、Singapore）のみ。未設定時は
+`src/data/seed.json` にフォールバックする。
