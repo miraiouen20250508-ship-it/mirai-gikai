@@ -19,9 +19,9 @@ export const UPSTREAM_SITE = "https://gikai.team-mir.ai/";
 export const OFFICIAL_COUNCIL_URL =
   "https://www.city.isehara.kanagawa.jp/gikai/categories/bunya/meeting/";
 
-/** 最終更新日と次回更新予定日（3週間ごとの確認に合わせる） */
-export const LAST_UPDATED = "2026年12月12日";
-export const NEXT_UPDATE = "2027年1月2日";
+/** 最終更新日と次回更新予定日（毎週の確認に合わせる） */
+export const LAST_UPDATED = "2026年12月14日";
+export const NEXT_UPDATE = "2026年12月21日";
 
 export const DISCLAIMER =
   "これは政党チームみらいが運営しているものではありません。個人が非公式に運営するサイトです。";
