@@ -20,7 +20,7 @@ export const OFFICIAL_COUNCIL_URL =
   "https://www.city.isehara.kanagawa.jp/gikai/categories/bunya/meeting/";
 
 /** 最終更新日と次回更新予定日（毎週の確認に合わせる） */
-export const LAST_UPDATED = "2026年12月14日";
+export const LAST_UPDATED = "2026年12月19日";
 export const NEXT_UPDATE = "2026年12月21日";
 
 export const DISCLAIMER =
